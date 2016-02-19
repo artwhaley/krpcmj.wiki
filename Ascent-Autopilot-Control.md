@@ -55,8 +55,8 @@ import krpc;  # Import Library
 conn=krpc.connect()  # Setup Connection
 mj=conn.krpcmj  # save a lot of repetetive typing
 mj.apvessel=conn.space_center.active_vessel #assign apvessel for krpcmj
-`mj.ascen_climb_roll=30  #set launch parameters
-mj.ascen_turn_roll=90
+`mj.ascent_climb_roll=30  #set launch parameters
+mj.ascent_turn_roll=90
 mj.ascent_alt=100000
 mj.ascent_inc=0
 mj.ascent_corrective_steering=True
