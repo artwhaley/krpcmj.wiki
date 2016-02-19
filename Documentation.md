@@ -7,6 +7,7 @@ Krpcmj is a plugin for kRPC, which is in turn a plugin for Kerbal Space Program.
 krpcmj is an additional service that gets added to kRPC.  It's accessed via a kRPC connection object, and the most important property is the 'apvessel' that tells krpcmj which vessel you want to send commands to.  This does not HAVE to be the active vessel, though it does have to be within physics range (typically 4km) and, of course, have a functioning mechjeb unit on board.  Here's a code snippet to connect and set the apvessel.
 
 `conn=krpc.connect()`
+
 `conn.krpcmj.apvessel=conn.space_center.active_vessel`
 
 and for simplicity's sake, we'll assign an object to save some typing.  This isn't required, but all the examples in these docs will assume you've done this.
