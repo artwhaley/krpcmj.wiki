@@ -1,4 +1,4 @@
-# Translatron Autopilo
+# Translatron Autopilot
 
 ###TransMode
 An Enum of the various modes the Translatron can be set to.  Specifically - 
