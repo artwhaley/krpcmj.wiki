@@ -50,7 +50,28 @@ mj.ascent_inc=0'
 
 So a complete script to launch a vessel into a 100km equatorial orbit, with a roll of 30 during vertical ascent and 90 during gravity turn might look like this:
 
+`    import krpc;  # Import Library
+conn=krpc.connect()  # Setup Connection
+mj=conn.krpcmj  # save a lot of repetetive typing
+mj.apvessel=conn.space_center.active_vessel #assign apvessel for krpcmj
 
+mj.ascen_climb_roll=30  #set launch parameters
+mj.ascen_turn_roll=90
+mj.ascent_alt=100000
+mj.ascent_inc=0
+mj.ascent_corrective_steering=True
+mj.ascent_limit_aoa=True
+mj.ascent_max_aoa=10.0
+mj.ascent_ap=True
+mj.apvessel.control.activate_next_stage() #stages once, assumes launching from pad.  Ommit this line if launching a vessel that already has the right engines enabled
+
+while mj.ascent_ap==True:  # Wait until the launch is complete
+    pass
+
+print("Launch Complete.")  # Print a status message
+print("Apoapsis: "+ str(mj.apvessel.orbit.apoapsis_altitude))
+print("Periapsis: "+ str(mj.apvessel.orbit.periapsis_altitude))
+`
 
 ###Notes:  functions exist for launch into plane and launch to rendezvous, but at the time I was coding, these chunks of mechjeb were being worked on, so they're untested functions.  Additionally, see the AP Core page for other settings useful during launch, such as limiting by dynamic pressure or terminal velocity, setting max thrust, etc.
 
