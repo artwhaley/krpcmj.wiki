@@ -48,3 +48,5 @@ while mj.docking_ap==True:
     print("X:"+str(mj.docking_sep_x)+"  ;  Y:"+str(mj.docking_sep_y)+"  ;  Z:"+str(mj.docking_sep_z)) ##print some status stuff
 print("Docking Complete") ##print when we've docked.
 ```
+
+###The example scripts page has more examples of this AP module in use.
