@@ -63,3 +63,71 @@ while mj.docking_ap==True:
 print("Docking Complete")
 
 ```
+
+##Launch, Transfer, and Land on Mun
+Script for a fully automated one-way mun mission!  Demonstrates Ascent, Maneuver Planner and Landing Modules!
+
+```python
+mj.autowarp=True
+print("Vessel Ready for launch...")  # Print a status message
+
+
+print("Launching Vessel to 85km Parking Orbit")
+mj.ascent_alt=85000   ##Launch the Vessel:
+mj.ascent_inc=0
+mj.ascent_corrective_steering=True
+mj.ascent_limit_aoa=True
+mj.ascent_max_aoa=10.0
+mj.core_limit_q=True
+mj.ascent_ap=True
+status=mj.ascent_status
+print(status)
+mj.apvessel.control.activate_next_stage() 
+while mj.ascent_ap==True:  # Wait until the launch is complete
+    if status != mj.ascent_status:
+        status=mj.ascent_status
+        print(status)
+print("Launch Complete")  # Print a status message
+print("Apoapsis: "+ str(mj.apvessel.orbit.apoapsis_altitude))
+print("Periapsis: "+ str(mj.apvessel.orbit.periapsis_altitude))
+
+print ("Targeting Moon")
+for n,b in sc.bodies.iteritems(): ##Iterating through all bodies until we find the Mun
+	if n=='Mun':
+		sc.target_body=b
+
+print("Using Rendezvous Autopilot for Plane Change and Transfer Burn...")
+mj.rendezvous_ap=True
+while mj.rendezvous_ap==True:  # Loop until injection burn is complete
+    if mj.rdzv_message[:2]=="On":  #  We're watching for the "On Intercept Course" message to know when to cancel autopilot so we don't rendezvous at full speed!
+        mj.rendezvous_ap=False
+        sc.active_vessel.control.remove_nodes()
+        sc.warp_to(sc.active_vessel.orbit.time_to_soi_change+sc.ut+10)  #Warp to SOI change
+
+print("Mun SOI Achieved.  Adjusting Periapsis...")  # Print a status message
+mj.mp_pea(sc.ut,sc.active_vessel.orbit.body.equatorial_radius+15000)  # Set Periapsis to 15km above surface
+mj.execute_next_node()
+while mj.executor_status==True:
+    pass
+
+print("Circularizing...")  
+mj.mp_circ(sc.active_vessel.orbit.time_to_periapsis+sc.ut)  #Circularize at Periapsis
+mj.execute_next_node()
+while mj.executor_status==True:
+    pass
+
+print("Configuring for landing...")
+while sc.active_vessel.control.current_stage>0:   #Get to stage 0.  Change this if you land in a different stage!
+    sc.active_vessel.control.activate_next_stage()
+
+print("Landing")
+mj.land_gear=True
+mj.land_now()
+status= mj.land_message
+print(status)
+while mj.land_ap==True:  # Wait until the landing is complete
+    if(status!= mj.land_message):
+       status= mj.land_message
+       print(status)
+print("Welcome to the Mun!")
+```
