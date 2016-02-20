@@ -36,4 +36,4 @@ Read only - returns Landing Target Longitude.
 Estimates time until landing.
 
 
-
+###The example scripts page has examples of this AP module in use.
