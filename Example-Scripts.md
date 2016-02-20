@@ -2,7 +2,7 @@ Examples of more complex scripts that mix the functions of krpcmj in useful ways
 
 ##Launch to Rendezvous
 This script will spawn a saved craft file (named "supply") from the VAB, launch it into an 80km equatorial phasing orbit, rendezvous with whatever vessel was active when you invoked the script, locate an open docking port, and dock - All without any user intervention!  
-```
+```python
 import krpc;  # Import Library
 import sys;
 print("Setting up...")  # Print a status message
