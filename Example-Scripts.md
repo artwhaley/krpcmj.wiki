@@ -25,6 +25,26 @@ while mj.ascent_ap==True:  # Wait until the launch is complete
 ##Other code for after launch could go here.
 ```
 
+##Simple Docking Script with Data Readout
+```python
+import krpc;  # Import Library
+conn=krpc.connect()  # Setup Connection
+mj=conn.krpcmj  # save a lot of repetitive typing
+sc=conn.space_center
+mj.apvessel=sc.active_vessel #assign apvessel for krpcmj
+
+mj.docking_force_roll=True  ## Setup Docking AP parameters
+mj.docking_force_roll_angle=45
+mj.docking_overide_safe_distance=False
+mj.docking_speed_limit=2.0
+mj.docking_ap=True  ##engage Docking AP
+
+import time  ## just needed for the sleep command
+while mj.docking_ap==True:
+    time.sleep(1)
+    print("X:"+str(mj.docking_sep_x)+"  ;  Y:"+str(mj.docking_sep_y)+"  ;  Z:"+str(mj.docking_sep_z)) ##print some status stuff
+```
+
 ##Launch to Rendezvous
 This script will spawn a saved craft file (named "supply") from the VAB, launch it into an 80km equatorial phasing orbit, rendezvous with whatever vessel was active when you invoked the script, locate an open docking port, and dock - All without any user intervention!  
 ```python
