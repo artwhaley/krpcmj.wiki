@@ -176,3 +176,31 @@ while mj.land_ap==True:  # Wait until the landing is complete
        print(status)
 print("Welcome to the Mun!")
 ```
+
+##Example Maneuver Planner Snippets!
+
+```python
+#####!!!!!!  THE BELOW ARE JUST SNIPPETS - PLANNING ALL OF THESE NODES LIKE THIS WON'T WORK - USE JUST THE MANEUVER YOU NEED.   
+#####!!!!!!  ALL SNIPPETS ASSUME YOU'VE CONNECTED AND ASSIGNED OBJECTS LIKE THIS:
+
+import krpc;  # Import Library
+conn=krpc.connect()  # Setup Connection
+mj=conn.krpcmj  # save a lot of repetetive typing
+sc=conn.space_center
+mj.apvessel=sc.active_vessel #assign apvessel for krpcmj
+
+
+#####!!!!!!  EXAMPLE SNIPPETS.  AGAIN - THIS IS NOT A WORKING SCRIPT WITH ALL OF THESE RIGHT AFTER EACH OTHER!!!!
+
+mj.mp_circ(mj.next_time_alt(100000)+sc.ut)  ##Circularize the next time the vessel's orbit crosses 100km
+
+mj.mp_circ(sc.active_vessel.orbit.time_to_apoapsis+sc.ut)  ##Circularize at the next apoapsis
+
+mj.mp_circ(sc.active_vessel.orbit.time_to_periapsis+sc.ut)  ##Circularize at the next periapsis
+
+mj.mp_matchplanes()  ##Match Planes with target vessel
+
+mj.mp_pea(sc.ut,sc.active_vessel.orbit.body.equatorial_radius+150000)  ##Plan a burn immediately to adjust Periapsis to 150km
+
+mj.mp_apa(sc.ut,sc.active_vessel.orbit.body.equatorial_radius+300000)  ##Plan a burn immediately to adjust Apoapsis to 300km
+```
