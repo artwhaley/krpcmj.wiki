@@ -54,23 +54,23 @@ So a complete script to launch a vessel into a 100km equatorial orbit, with a ro
 import krpc;  # Import Library
 conn=krpc.connect()  # Setup Connection
 mj=conn.krpcmj  # save a lot of repetetive typing
-mj.apvessel=conn.space_center.active_vessel #assign apvessel for krpcmj
-`mj.ascent_climb_roll=30  #set launch parameters
-mj.ascent_turn_roll=90
-mj.ascent_alt=100000
-mj.ascent_inc=0
-mj.ascent_corrective_steering=True
-mj.ascent_limit_aoa=True
-mj.ascent_max_aoa=10.0
-mj.ascent_ap=True
-mj.apvessel.control.activate_next_stage() #stages once, assumes launching from pad.  Ommit this line if launching a vessel that already has the right engines enabled
+sc=conn.space_center
+mj.apvessel=sc.active_vessel #assign apvessel for krpcmj
+
+
+mj.ascent_alt=85000                          ##Orbital Altitude:
+mj.ascent_inc=5                              ##Orbital Inclination
+mj.ascent_corrective_steering=True           ##Corrective Steering Enabled
+mj.ascent_limit_aoa=True                     ##Limit to Angle of Attack
+mj.ascent_max_aoa=10.0                       ##Set Maximum Angle of Attack
+mj.core_limit_q=True                         ##Limit to Max Q
+mj.ascent_ap=True                            ##Engage Ascent Autopilot
+mj.apvessel.control.activate_next_stage()    ##Stage once to Activate Engines
 
 while mj.ascent_ap==True:  # Wait until the launch is complete
     pass
 
-print("Launch Complete.")  # Print a status message
-print("Apoapsis: "+ str(mj.apvessel.orbit.apoapsis_altitude))
-print("Periapsis: "+ str(mj.apvessel.orbit.periapsis_altitude))
+##Other code for after launch could go here.
 ```
 
 ###Notes:  functions exist for launch into plane and launch to rendezvous, but at the time I was coding, these chunks of mechjeb were being worked on, so they're untested functions.  
