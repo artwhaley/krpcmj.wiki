@@ -73,6 +73,9 @@ print("Apoapsis: "+ str(mj.apvessel.orbit.apoapsis_altitude))
 print("Periapsis: "+ str(mj.apvessel.orbit.periapsis_altitude))
 ```
 
-###Notes:  functions exist for launch into plane and launch to rendezvous, but at the time I was coding, these chunks of mechjeb were being worked on, so they're untested functions.  Additionally, see the AP Core page for other settings useful during launch, such as limiting by dynamic pressure or terminal velocity, setting max thrust, etc.
+###Notes:  functions exist for launch into plane and launch to rendezvous, but at the time I was coding, these chunks of mechjeb were being worked on, so they're untested functions.  
 
+###Additionally, see the AP Core page for other settings useful during launch, such as limiting by dynamic pressure or terminal velocity, setting max thrust, etc.
+
+###The example scripts page has more examples of this AP module in use.
 
