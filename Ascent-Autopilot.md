@@ -46,36 +46,13 @@ mj.ascent_inc=0'
 
 'mj.ascent_ap=True`
 
-## Example Script
+##Notes:
 
-So a complete script to launch a vessel into a 100km equatorial orbit, with a roll of 30 during vertical ascent and 90 during gravity turn might look like this:
+###The example scripts page has examples of this AP module in use.
 
-```python
-import krpc;  # Import Library
-conn=krpc.connect()  # Setup Connection
-mj=conn.krpcmj  # save a lot of repetetive typing
-sc=conn.space_center
-mj.apvessel=sc.active_vessel #assign apvessel for krpcmj
-
-
-mj.ascent_alt=85000                          ##Orbital Altitude:
-mj.ascent_inc=5                              ##Orbital Inclination
-mj.ascent_corrective_steering=True           ##Corrective Steering Enabled
-mj.ascent_limit_aoa=True                     ##Limit to Angle of Attack
-mj.ascent_max_aoa=10.0                       ##Set Maximum Angle of Attack
-mj.core_limit_q=True                         ##Limit to Max Q
-mj.ascent_ap=True                            ##Engage Ascent Autopilot
-mj.apvessel.control.activate_next_stage()    ##Stage once to Activate Engines
-
-while mj.ascent_ap==True:  # Wait until the launch is complete
-    pass
-
-##Other code for after launch could go here.
-```
-
-###Notes:  functions exist for launch into plane and launch to rendezvous, but at the time I was coding, these chunks of mechjeb were being worked on, so they're untested functions.  
+###Functions exist for launch into plane and launch to rendezvous, but at the time I was coding, these chunks of mechjeb were being worked on, so they're untested functions.  
 
 ###Additionally, see the AP Core page for other settings useful during launch, such as limiting by dynamic pressure or terminal velocity, setting max thrust, etc.
 
-###The example scripts page has more examples of this AP module in use.
+
 
