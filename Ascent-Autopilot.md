@@ -3,8 +3,6 @@
 ### ascent_ap
 A boolean toggle to get or set whether the ascent autopilot is activated.  Equivalent to the "Engage Autopilot" and "Disengage Autopilot" buttons in the Mechjeb Ascent Window.
 
-`mj.ascent_ap=True  #enables the ascent AP - if an engine is active, the vehicle takes off and... hopefully ascends.`
-
 ### ascent_alt
 Double value that gets/sets the desired orbital altitude in meters.
 
