@@ -17,7 +17,7 @@ Boolean that sets/gets to enable/disable cancel horizontal velocity mode.
 Double that sets the intended vertical velocity for Translatron.
 
 ## Example Script
-```
+```python
 import krpc;  # Import Library
 import time;
 
