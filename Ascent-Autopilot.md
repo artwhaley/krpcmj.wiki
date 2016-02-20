@@ -34,7 +34,7 @@ Double that sets/gets the LAN difference for a launch to rendezvous
 Double that sets/gets the launch phase angle
 
 ###ascent_now(double alt, double inc)
-Shortcut method for executing an immediate launch to altitude at phase angle. 
+Shortcut method for executing an immediate launch to altitude at phase angle when you know the settings in the mechjeb window are acceptable. 
 `mj.ascent_now(100000, 0)`
 
 is equivalent to 
