@@ -38,12 +38,11 @@ Shortcut method for executing an immediate launch to altitude at phase angle.
 `mj.ascent_now(100000, 0)`
 
 is equivalent to 
-`mj.ascent_alt=100000'
-
-mj.ascent_inc=0'
-
-'mj.ascent_ap=True`
-
+```
+mj.ascent_alt=100000'
+mj.ascent_inc=0
+mj.ascent_ap=True
+```
 ##Notes:
 
 ###The example scripts page has examples of this AP module in use.
