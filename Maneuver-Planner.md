@@ -36,3 +36,6 @@ Executes the next planned maneuver node.
 
 ###abort_execution()
 Aborts execution of maneuver nodes.
+
+
+###The example scripts page has some examples of this AP module in use.
