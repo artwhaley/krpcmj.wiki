@@ -1,5 +1,30 @@
 Examples of more complex scripts that mix the functions of krpcmj in useful ways.
 
+##Simple Launch Script
+Well commented and easy to change script to get a rocket into orbit using Mechjeb's Ascent Autopilot
+```python
+import krpc;  # Import Library
+conn=krpc.connect()  # Setup Connection
+mj=conn.krpcmj  # save a lot of repetetive typing
+sc=conn.space_center
+mj.apvessel=sc.active_vessel #assign apvessel for krpcmj
+
+
+mj.ascent_alt=85000                          ##Orbital Altitude:
+mj.ascent_inc=5                              ##Orbital Inclination
+mj.ascent_corrective_steering=True           ##Corrective Steering Enabled
+mj.ascent_limit_aoa=True                     ##Limit to Angle of Attack
+mj.ascent_max_aoa=10.0                       ##Set Maximum Angle of Attack
+mj.core_limit_q=True                         ##Limit to Max Q
+mj.ascent_ap=True                            ##Engage Ascent Autopilot
+mj.apvessel.control.activate_next_stage()    ##Stage once to Activate Engines
+
+while mj.ascent_ap==True:  # Wait until the launch is complete
+    pass
+
+##Other code for after launch could go here.
+```
+
 ##Launch to Rendezvous
 This script will spawn a saved craft file (named "supply") from the VAB, launch it into an 80km equatorial phasing orbit, rendezvous with whatever vessel was active when you invoked the script, locate an open docking port, and dock - All without any user intervention!  
 ```python
